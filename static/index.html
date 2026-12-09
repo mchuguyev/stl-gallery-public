@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="gallery-request-token" content="__GALLERY_REQUEST_TOKEN__">
+  <title>STL Gallery</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="library-pane" aria-label="STL library">
+      <header class="library-header">
+        <div>
+          <h1>STL Gallery</h1>
+          <p id="summary">Scanning local folders...</p>
+        </div>
+        <button id="refreshButton" class="icon-button" type="button" title="Refresh file list" aria-label="Refresh file list">↻</button>
+      </header>
+
+      <div class="controls">
+        <label class="search-box">
+          <span>Search</span>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Name or folder">
+        </label>
+
+        <div class="source-filter" aria-label="Filter by source">
+          <button class="filter-button active" type="button" data-source="all">All</button>
+          <button class="filter-button" type="button" data-source="github">GitHub</button>
+          <button class="filter-button" type="button" data-source="downloads">Downloads</button>
+          <button class="filter-button" type="button" data-source="documents">Documents</button>
+        </div>
+      </div>
+
+      <div id="sourceStats" class="source-stats" aria-label="Source counts"></div>
+      <div id="folderTree" class="folder-tree" aria-live="polite"></div>
+    </section>
+
+    <section class="gallery-pane" aria-label="STL thumbnails">
+      <div class="gallery-toolbar">
+        <div>
+          <h2 id="folderTitle">All STL files</h2>
+          <p id="folderMeta">Choose a folder on the left.</p>
+        </div>
+      </div>
+
+      <div id="thumbnailGrid" class="thumbnail-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="modelDialog" class="model-dialog" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" hidden>
+    <button class="model-backdrop" type="button" aria-label="Close model preview" data-close-model></button>
+    <section class="model-window" aria-label="STL model preview">
+      <div class="viewer-toolbar">
+        <div>
+          <h2 id="viewerTitle">Select an STL</h2>
+          <p id="viewerMeta">Orbit with drag, zoom with scroll.</p>
+        </div>
+        <div class="model-actions">
+          <button id="generateStlButton" class="text-button" type="button" disabled>Generate STL</button>
+          <button id="saveScadButton" class="text-button" type="button" hidden disabled>Save SCAD</button>
+          <button id="discardScadButton" class="text-button" type="button" hidden disabled>Discard</button>
+          <button id="copyToGithubButton" class="text-button" type="button" disabled>Copy to GitHub</button>
+          <button id="moveToTrashButton" class="text-button danger-button" type="button" disabled>Move to Trash</button>
+          <button id="resetViewButton" class="text-button" type="button">Reset View</button>
+          <button id="closeModelButton" class="icon-button" type="button" aria-label="Close model preview">x</button>
+        </div>
+      </div>
+
+      <div id="modelSurface" class="canvas-wrap model-canvas-wrap">
+        <canvas id="viewerCanvas" width="1200" height="900" aria-label="3D STL preview"></canvas>
+        <textarea id="sourceEditor" class="source-editor" aria-label="SCAD source editor" spellcheck="false" hidden></textarea>
+      </div>
+
+      <div class="details-bar">
+        <div class="details-content">
+          <div id="modelFileList" class="model-file-list" aria-live="polite"></div>
+        </div>
+        <button id="copyPathButton" class="text-button" type="button" disabled>Copy Path</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="generationDialog" class="generation-dialog" role="dialog" aria-modal="true" aria-labelledby="generationTitle" hidden>
+    <div class="generation-backdrop"></div>
+    <section class="generation-window" aria-live="polite">
+      <h2 id="generationTitle">Generating STL</h2>
+      <p id="generationMessage">OpenSCAD is preparing the model.</p>
+      <div class="generation-progress">
+        <span>Elapsed</span>
+        <strong id="generationElapsed">0s</strong>
+      </div>
+      <p id="generationPath" class="generation-path"></p>
+      <div class="generation-actions">
+        <button id="cancelGenerationButton" class="text-button danger-button" type="button">Cancel</button>
+        <button id="dismissGenerationButton" class="text-button" type="button" hidden>OK</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
